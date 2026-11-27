@@ -12,6 +12,8 @@
   - `melty-pink-milk.json`：ターミナル背景 `#FDF5F9` のミルキーホワイト寄り版
 - **Claude Desktop — Code タブ** (`claude-desktop/`)
   - 公式 Mod API（`$.theme.set` + `Backdrop`）によるパステルピンク＆ローズオーラ背景＋フロストガラスプラグイン（`Melty Pink` / `Melty Pink Milk`）
+- **ChatGPT Desktop App** (`chatgpt-desktop/`)
+  - 公式カスタムテーマインポート（`codex-theme-v1:`）対応テーマ（`Melty Pink` / `Melty Pink Milk`、`codeThemeId: "rose-pine"`）
 
 ## カラーパレット
 
@@ -82,6 +84,19 @@ herdr-app do app.theme '{"name":"melty-pink"}'
 詳細は [claude-desktop/README.md](claude-desktop/README.md) を参照してください。
 `claude-desktop/` をローカルプラグインとして読み込み、`/melty-pink`（または `/melty-pink milk` / `/melty-pink off`）で切り替えられます。
 
+### ChatGPT Desktop App
+
+詳細は [chatgpt-desktop/README.md](chatgpt-desktop/README.md) を参照してください。
+以下のコマンドでインポート用文字列（`codex-theme-v1:`）をコピーし、**ChatGPT.app → Settings (`Cmd + ,`) → Appearance → Light → Import** に貼り付けて適用します。
+
+```bash
+# Melty Pink（忠実版）
+tr -d '\n' < chatgpt-desktop/themes/melty-pink.codex-theme | pbcopy
+
+# Melty Pink Milk（白寄りバリアント）
+tr -d '\n' < chatgpt-desktop/themes/melty-pink-milk.codex-theme | pbcopy
+```
+
 ## ディレクトリ構成
 
 ```text
@@ -103,6 +118,13 @@ MusubiColors/
 │   │   ├── hooks.json
 │   │   ├── register.tsx             # $.theme.set / Backdrop / /melty-pink コマンド
 │   │   └── scenes.ts                # Melty Pink / Milk パステルオーラ SVG シーン
+│   └── README.md
+├── chatgpt-desktop/
+│   ├── themes/
+│   │   ├── melty-pink.json          # ChatGPT Desktop テーマ定義 (忠実版)
+│   │   ├── melty-pink.codex-theme   # インポート文字列 (忠実版)
+│   │   ├── melty-pink-milk.json     # ChatGPT Desktop テーマ定義 (白寄り版)
+│   │   └── melty-pink-milk.codex-theme # インポート文字列 (白寄り版)
 │   └── README.md
 └── README.md
 ```
