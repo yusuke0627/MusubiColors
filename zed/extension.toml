@@ -1,0 +1,7 @@
+id = "melty-pink"
+name = "Melty Pink"
+version = "0.1.0"
+schema_version = 1
+authors = ["MusubiColors"]
+description = "Pastel pink and rose light theme ported from Chrome's Pink Aura theme."
+repository = "https://github.com/yusuke0627/MusubiColors"

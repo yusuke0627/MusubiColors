@@ -1,0 +1,84 @@
+{
+  "name": "Melty Pink",
+  "slug": "melty-pink",
+  "appearance": "light",
+  "source": {
+    "name": "Pink Aura - Pastel Aesthetic Theme",
+    "chrome_web_store_id": "kmlebckoccdgcikcfocbcnkojigppgnl",
+    "url": "https://chromewebstore.google.com/detail/pink-aura-pastel-aestheti/kmlebckoccdgcikcfocbcnkojigppgnl",
+    "version": "1.2",
+    "chrome_colors": {
+      "frame": { "rgb": [240, 180, 200], "hex": "#F0B4C8" },
+      "frame_inactive": { "rgb": [240, 215, 225], "hex": "#F0D7E1" },
+      "frame_incognito": { "rgb": [220, 160, 180], "hex": "#DCA0B4" },
+      "frame_incognito_inactive": { "rgb": [235, 195, 215], "hex": "#EBC3D7" },
+      "toolbar": { "rgb": [240, 205, 223], "hex": "#F0CDDF" },
+      "omnibox_background": { "rgb": [242, 215, 228], "hex": "#F2D7E4" },
+      "ntp_background": { "rgb": [248, 230, 240], "hex": "#F8E6F0" },
+      "tab_selected": { "rgb": [255, 255, 255], "hex": "#FFFFFF" },
+      "toolbar_button_icon": { "rgb": [140, 70, 95], "hex": "#8C465F" },
+      "omnibox_text": { "rgb": [60, 20, 40], "hex": "#3C1428" },
+      "toolbar_text": { "rgb": [40, 40, 40], "hex": "#282828" },
+      "tab_background_text": { "rgb": [40, 40, 40], "hex": "#282828" },
+      "tab_text": { "rgb": [0, 0, 0], "hex": "#000000" },
+      "tab_selected_text": { "rgb": [0, 0, 0], "hex": "#000000" },
+      "bookmark_text": { "rgb": [0, 0, 0], "hex": "#000000" },
+      "ntp_text": { "rgb": [0, 0, 0], "hex": "#000000" }
+    }
+  },
+  "palette": {
+    "surfaces": {
+      "pure": "#FFFFFF",
+      "milk": "#FDF5F9",
+      "elevated": "#FBF0F6",
+      "canvas": "#F8E6F0",
+      "active_line": "#F3DCE9",
+      "element": "#F2D7E4",
+      "inactive": "#F0D7E1",
+      "toolbar": "#F0CDDF",
+      "mid_rose": "#EBC3D7",
+      "frame": "#F0B4C8",
+      "border_subtle": "#E6C2D3",
+      "border": "#DCA0B4"
+    },
+    "text": {
+      "primary": "#3C1428",
+      "strong": "#282828",
+      "secondary": "#6E4658",
+      "muted": "#8D6477",
+      "disabled": "#B68EA0"
+    },
+    "accent": {
+      "primary": "#8C465F",
+      "rose": "#9E2A5C",
+      "hover": "#74354C"
+    },
+    "semantic": {
+      "red": "#C2314B",
+      "peach": "#B8562F",
+      "yellow": "#8E5F0E",
+      "green": "#29734E",
+      "teal": "#1B6E70",
+      "blue": "#3462A8",
+      "mauve": "#7C3F8C"
+    },
+    "ansi": {
+      "black": "#3C1428",
+      "red": "#C2314B",
+      "green": "#29734E",
+      "yellow": "#8E5F0E",
+      "blue": "#3462A8",
+      "magenta": "#9E2A5C",
+      "cyan": "#1B6E70",
+      "white": "#EBC3D7",
+      "bright_black": "#8D6477",
+      "bright_red": "#D93B58",
+      "bright_green": "#2E8A5C",
+      "bright_yellow": "#A87010",
+      "bright_blue": "#3E73C4",
+      "bright_magenta": "#B53872",
+      "bright_cyan": "#1F8587",
+      "bright_white": "#FFFFFF"
+    }
+  }
+}

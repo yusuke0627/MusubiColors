@@ -1,0 +1,108 @@
+# MusubiColors — Melty Pink
+
+**Melty Pink** は、Chrome テーマ [Pink Aura - Pastel Aesthetic Theme](https://chromewebstore.google.com/detail/pink-aura-pastel-aestheti/kmlebckoccdgcikcfocbcnkojigppgnl)（v1.2）の配色をベースに、開発ツール向けにポート・拡張したパステルピンクのライトカラースキーマです。
+
+## 対応アプリ
+
+- **Zed** (`zed/themes/melty-pink.json`)
+  - `Melty Pink`：Chrome の `ntp_background`（`#F8E6F0`）をそのままエディタ背景に採用した忠実版
+  - `Melty Pink Milk`：より白寄りのミルキーピンク（`#FDF5F9`）を採用した長時間コーディング向けバリアント
+- **Herdr App (`herdr-app`)** (`herdr-app/themes/`)
+  - `melty-pink.json`：ターミナル背景 `#F8E6F0` の忠実版
+  - `melty-pink-milk.json`：ターミナル背景 `#FDF5F9` のミルキーホワイト寄り版
+- **Claude Desktop — Code タブ** (`claude-desktop/`)
+  - 公式 Mod API（`$.theme.set` + `Backdrop`）によるパステルピンク＆ローズオーラ背景＋フロストガラスプラグイン（`Melty Pink` / `Melty Pink Milk`）
+
+## カラーパレット
+
+### ベース＆サーフェス（Chrome テーマ抽出値）
+
+| 用途 | 元キー | HEX |
+| :--- | :--- | :--- |
+| Frame / Selected | `frame` | `#F0B4C8` |
+| Border / Strong Rose | `frame_incognito` | `#DCA0B4` |
+| Mid Rose / Hover | `frame_incognito_inactive` | `#EBC3D7` |
+| Toolbar / Sidebar (`chrome`) | `toolbar` | `#F0CDDF` |
+| Inactive Frame | `frame_inactive` | `#F0D7E1` |
+| Element / Canvas | `omnibox_background` | `#F2D7E4` |
+| Main Background | `ntp_background` | `#F8E6F0` |
+| Active Tab / Raised | `tab_selected` | `#FFFFFF` |
+| Accent / Cursor / Icon | `toolbar_button_icon` | `#8C465F` |
+| Primary Text | `omnibox_text` | `#3C1428` |
+
+### セマンティック＆シンタックス（拡張パレット）
+
+| Role | HEX |
+| :--- | :--- |
+| Rose / Keyword / Magenta | `#9E2A5C` |
+| Mauve / Type | `#7C3F8C` |
+| Red / Error / Blocked | `#C2314B` |
+| Peach / Number / Constant | `#B8562F` |
+| Yellow / Warning / Working | `#8E5F0E` |
+| Green / String / Done | `#29734E` |
+| Teal / Escape / Cyan | `#1B6E70` |
+| Blue / Function / Link | `#3462A8` |
+
+## 導入方法
+
+### Zed
+
+```bash
+mkdir -p ~/.config/zed/themes
+cp zed/themes/melty-pink.json ~/.config/zed/themes/melty-pink.json
+```
+
+Zed のテーマセレクター（`Cmd+K Cmd+T`）から **`Melty Pink`** または **`Melty Pink Milk`** を選択するか、`~/.config/zed/settings.json` で指定します。
+
+```json
+{
+  "theme": {
+    "mode": "light",
+    "light": "Melty Pink"
+  }
+}
+```
+
+### Herdr App (`herdr-app`)
+
+```bash
+mkdir -p ~/.config/herdr-app/themes
+cp herdr-app/themes/melty-pink.json ~/.config/herdr-app/themes/
+cp herdr-app/themes/melty-pink-milk.json ~/.config/herdr-app/themes/
+```
+
+`~/.config/herdr-app/settings.json` に指定するか、コマンドから切り替えます：
+
+```bash
+herdr-app do app.theme '{"name":"melty-pink"}'
+```
+
+### Claude Desktop（Code タブ）
+
+詳細は [claude-desktop/README.md](claude-desktop/README.md) を参照してください。
+`claude-desktop/` をローカルプラグインとして読み込み、`/melty-pink`（または `/melty-pink milk` / `/melty-pink off`）で切り替えられます。
+
+## ディレクトリ構成
+
+```text
+MusubiColors/
+├── palette/
+│   └── melty-pink.json              # 抽出元カラー＋拡張パレットのソース定義
+├── zed/
+│   ├── extension.toml               # Zed Extension メタデータ
+│   └── themes/
+│       └── melty-pink.json          # Zed テーマファイル (v0.2.0 schema)
+├── herdr-app/
+│   └── themes/
+│       ├── melty-pink.json          # Herdr App テーマ (忠実版)
+│       └── melty-pink-milk.json     # Herdr App テーマ (ミルキーホワイト寄り版)
+├── claude-desktop/
+│   ├── .claude-plugin/
+│   │   └── plugin.json              # Claude Desktop 公式プラグイン定義
+│   ├── hooks/
+│   │   ├── hooks.json
+│   │   ├── register.tsx             # $.theme.set / Backdrop / /melty-pink コマンド
+│   │   └── scenes.ts                # Melty Pink / Milk パステルオーラ SVG シーン
+│   └── README.md
+└── README.md
+```
