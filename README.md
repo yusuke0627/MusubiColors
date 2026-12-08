@@ -14,6 +14,9 @@
   - 公式 Mod API（`$.theme.set` + `Backdrop`）によるパステルピンク＆ローズオーラ背景＋フロストガラスプラグイン（`Melty Pink` / `Melty Pink Milk`）
 - **ChatGPT Desktop App** (`chatgpt-desktop/`)
   - 公式カスタムテーマインポート（`codex-theme-v1:`）対応テーマ（`Melty Pink` / `Melty Pink Milk`、`codeThemeId: "rose-pine"`）
+- **Ghostty / Superlogical Rex** (`ghostty/`)
+  - `melty-pink`：ターミナル背景 `#F8E6F0` の忠実版（Ghostty テーマ形式）
+  - `melty-pink-milk`：ターミナル背景 `#FDF5F9` のミルキーホワイト寄り版
 
 ## カラーパレット
 
@@ -97,6 +100,19 @@ tr -d '\n' < chatgpt-desktop/themes/melty-pink.codex-theme | pbcopy
 tr -d '\n' < chatgpt-desktop/themes/melty-pink-milk.codex-theme | pbcopy
 ```
 
+### Ghostty / Superlogical Rex
+
+詳細は [ghostty/README.md](ghostty/README.md) を参照してください。
+
+```bash
+mkdir -p ~/.config/ghostty/themes
+cp ghostty/themes/melty-pink ~/.config/ghostty/themes/
+cp ghostty/themes/melty-pink-milk ~/.config/ghostty/themes/
+```
+
+- **Ghostty**：`~/.config/ghostty/config` に `theme = melty-pink`（または `melty-pink-milk`）を追記します。
+- **Superlogical Rex**：コマンドパレット（`Cmd + Shift + P`）から **Import Theme** を開き、`~/.config/ghostty/themes/melty-pink`（または `melty-pink-milk`）を読み込みます。
+
 ## ディレクトリ構成
 
 ```text
@@ -125,6 +141,12 @@ MusubiColors/
 │   │   ├── melty-pink.codex-theme   # インポート文字列 (忠実版)
 │   │   ├── melty-pink-milk.json     # ChatGPT Desktop テーマ定義 (白寄り版)
 │   │   └── melty-pink-milk.codex-theme # インポート文字列 (白寄り版)
+│   └── README.md
+├── ghostty/
+│   ├── themes/
+│   │   ├── melty-pink               # Ghostty / Rex テーマ (忠実版)
+│   │   └── melty-pink-milk          # Ghostty / Rex テーマ (ミルキーホワイト寄り版)
+│   ├── test_themes.py               # 構文・パレット整合性テスト
 │   └── README.md
 └── README.md
 ```

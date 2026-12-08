@@ -1,0 +1,26 @@
+# MusubiColors — Melty Pink (Ghostty / Superlogical Rex)
+# Source palette: palette/melty-pink.json (faithful pastel pink variant)
+
+palette = 0=#3c1428
+palette = 1=#c2314b
+palette = 2=#29734e
+palette = 3=#8e5f0e
+palette = 4=#3462a8
+palette = 5=#9e2a5c
+palette = 6=#1b6e70
+palette = 7=#ebc3d7
+palette = 8=#8d6477
+palette = 9=#d93b58
+palette = 10=#2e8a5c
+palette = 11=#a87010
+palette = 12=#3e73c4
+palette = 13=#b53872
+palette = 14=#1f8587
+palette = 15=#ffffff
+
+background = #f8e6f0
+foreground = #3c1428
+cursor-color = #8c465f
+cursor-text = #ffffff
+selection-background = #f0b4c8
+selection-foreground = #3c1428
