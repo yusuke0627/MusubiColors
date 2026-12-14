@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "data",
+  "id": "musubi-colors",
+  "name": "MusubiColors",
+  "version": "1.0.0",
+  "description": "Pastel pink light color scheme (Melty Pink & Melty Pink Milk) for Orca UI, Monaco editor, and terminal.",
+  "author": {
+    "name": "yusuke0627",
+    "url": "https://github.com/yusuke0627"
+  },
+  "repository": "https://github.com/yusuke0627/MusubiColors",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "melty-pink",
+        "title": "Melty Pink",
+        "path": "themes/melty-pink.json"
+      },
+      {
+        "id": "melty-pink-milk",
+        "title": "Melty Pink Milk",
+        "path": "themes/melty-pink-milk.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "melty-pink",
+        "title": "Melty Pink",
+        "path": "terminal-themes/melty-pink.json"
+      },
+      {
+        "id": "melty-pink-milk",
+        "title": "Melty Pink Milk",
+        "path": "terminal-themes/melty-pink-milk.json"
+      }
+    ]
+  },
+  "capabilities": []
+}
