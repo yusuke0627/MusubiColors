@@ -1,6 +1,7 @@
 # MusubiColors — Melty Pink
 
-**Melty Pink** は、Chrome テーマ [Pink Aura - Pastel Aesthetic Theme](https://chromewebstore.google.com/detail/pink-aura-pastel-aestheti/kmlebckoccdgcikcfocbcnkojigppgnl)（v1.2）の配色をベースに、開発ツール向けにポート・拡張したパステルピンクのライトカラースキーマです。
+**Melty Pink** は開発ツール向けにポート・拡張したパステルピンクのライトカラースキーマです。
+Zed, Herdr App, Claude Desktop(Codeタブ), ChatGPT Desktop App, Ghostty / Superlogical Rex, Orca Agentに対応しています。
 
 ## 対応アプリ
 
