@@ -17,6 +17,9 @@
 - **Ghostty / Superlogical Rex** (`ghostty/`)
   - `melty-pink`：ターミナル背景 `#F8E6F0` の忠実版（Ghostty テーマ形式）
   - `melty-pink-milk`：ターミナル背景 `#FDF5F9` のミルキーホワイト寄り版
+- **Orca Agent (`stablyai/orca`)** (`orca-plugin.json`, `themes/`, `terminal-themes/`)
+  - データ専用テーマプラグイン（Manifest v2 / `execution: "data"`）として Git URL から直接インストール可能
+  - `Melty Pink` / `Melty Pink Milk` のアプリ UI（Appearance + Monaco エディタ）およびターミナル（16色 ANSI）の両方に対応
 
 ## カラーパレット
 
@@ -113,10 +116,33 @@ cp ghostty/themes/melty-pink-milk ~/.config/ghostty/themes/
 - **Ghostty**：`~/.config/ghostty/config` に `theme = melty-pink`（または `melty-pink-milk`）を追記します。
 - **Superlogical Rex**：コマンドパレット（`Cmd + Shift + P`）から **Import Theme** を開き、`~/.config/ghostty/themes/melty-pink`（または `melty-pink-milk`）を読み込みます。
 
+### Orca Agent (`stablyai/orca`)
+
+リポジトリルートに `orca-plugin.json` を配置しているため、Git URL からそのままプラグインとしてインストールできます。
+
+```bash
+orca plugin install https://github.com/yusuke0627/MusubiColors
+```
+
+または Orca の **Settings → Plugins → Install from Git URL** に `https://github.com/yusuke0627/MusubiColors` を入力してインストールします。
+インストール後、以下から **`Melty Pink`** または **`Melty Pink Milk`** を選択してください。
+
+- **アプリ UI / エディタ**：**Settings → Appearance → Light theme**（必要に応じて **Light editor theme**）
+- **ターミナル**：**Settings → Terminal → Light theme**
+
 ## ディレクトリ構成
 
 ```text
 MusubiColors/
+├── orca-plugin.json                 # Orca Agent データ専用テーマプラグインマニフェスト (v2)
+├── themes/
+│   ├── melty-pink.json              # Orca アプリ UI + Monaco エディタテーマ (忠実版)
+│   └── melty-pink-milk.json         # Orca アプリ UI + Monaco エディタテーマ (白寄り版)
+├── terminal-themes/
+│   ├── melty-pink.json              # Orca ターミナルテーマ (忠実版)
+│   └── melty-pink-milk.json         # Orca ターミナルテーマ (白寄り版)
+├── tests/
+│   └── test_orca_plugin.py          # Orca プラグインのスキーマ・コントラスト検証テスト
 ├── palette/
 │   └── melty-pink.json              # 抽出元カラー＋拡張パレットのソース定義
 ├── zed/
