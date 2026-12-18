@@ -1,7 +1,7 @@
 # MusubiColors — Melty Pink
 
 **Melty Pink** は開発ツール向けにポート・拡張したパステルピンクのライトカラースキーマです。
-Zed, Herdr App, Claude Desktop(Codeタブ), ChatGPT Desktop App, Ghostty / Superlogical Rex, Orca Agentに対応しています。
+Zed, Herdr App, Claude Desktop(Codeタブ), ChatGPT Desktop App, Ghostty / Superlogical Rex, Orca Agent, Raycastに対応しています。
 
 ## 対応アプリ
 
@@ -21,6 +21,9 @@ Zed, Herdr App, Claude Desktop(Codeタブ), ChatGPT Desktop App, Ghostty / Super
 - **Orca Agent (`stablyai/orca`)** (`orca-plugin.json`, `themes/`, `terminal-themes/`)
   - データ専用テーマプラグイン（Manifest v2 / `execution: "data"`）として Git URL から直接インストール可能
   - `Melty Pink` / `Melty Pink Milk` のアプリ UI（Appearance + Monaco エディタ）およびターミナル（16色 ANSI）の両方に対応
+- **Raycast** (`raycast/`)
+  - 公式カスタムテーマ（Theme Studio JSON / `raycast://theme` ディープリンク）に対応（`Melty Pink` / `Melty Pink Milk`）
+  - 上下ソフトグラデーション背景（`#F8E6F0` → `#F0CDDF` / `#FDF5F9` → `#F8E6F0`）と 10% 合成でも視認しやすいローズ系選択ハイライトを採用（※カスタムテーマ適用には Raycast Pro が必要）
 
 ## カラーパレット
 
@@ -131,6 +134,19 @@ orca plugin install https://github.com/yusuke0627/MusubiColors
 - **アプリ UI / エディタ**：**Settings → Appearance → Light theme**（必要に応じて **Light editor theme**）
 - **ターミナル**：**Settings → Terminal → Light theme**
 
+### Raycast
+
+詳細は [raycast/README.md](raycast/README.md) を参照してください（※カスタムテーマ適用には Raycast Pro が必要です）。
+以下のコマンドで `raycast://theme` インポート URL を開くと、Raycast へ直接テーマを取り込めます。
+
+```bash
+# Melty Pink（忠実版）
+open "$(cat raycast/themes/melty-pink.raycast-url)"
+
+# Melty Pink Milk（白寄りバリアント）
+open "$(cat raycast/themes/melty-pink-milk.raycast-url)"
+```
+
 ## ディレクトリ構成
 
 ```text
@@ -174,6 +190,14 @@ MusubiColors/
 │   │   ├── melty-pink               # Ghostty / Rex テーマ (忠実版)
 │   │   └── melty-pink-milk          # Ghostty / Rex テーマ (ミルキーホワイト寄り版)
 │   ├── test_themes.py               # 構文・パレット整合性テスト
+│   └── README.md
+├── raycast/
+│   ├── themes/
+│   │   ├── melty-pink.json          # Raycast テーマ JSON (忠実版)
+│   │   ├── melty-pink.raycast-url   # Raycast インポート用 URL (忠実版)
+│   │   ├── melty-pink-milk.json     # Raycast テーマ JSON (白寄り版)
+│   │   └── melty-pink-milk.raycast-url # Raycast インポート用 URL (白寄り版)
+│   ├── test_themes.py               # スキーマ・パレット整合性・URL 検証テスト
 │   └── README.md
 └── README.md
 ```
