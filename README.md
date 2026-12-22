@@ -1,6 +1,7 @@
 # MusubiColors — Melty Pink
 
-**Melty Pink** は、Chrome テーマ [Pink Aura - Pastel Aesthetic Theme](https://chromewebstore.google.com/detail/pink-aura-pastel-aestheti/kmlebckoccdgcikcfocbcnkojigppgnl)（v1.2）の配色をベースに、開発ツール向けにポート・拡張したパステルピンクのライトカラースキーマです。
+**Melty Pink** は開発ツール向けにポート・拡張したパステルピンクのライトカラースキーマです。
+Zed, Herdr App, Claude Desktop(Codeタブ), ChatGPT Desktop App, Ghostty / Superlogical Rex, Orca Agent, Raycast, Chatwork（ブラウザ版）に対応しています。
 
 ## 対応アプリ
 
@@ -14,14 +15,17 @@
   - 公式 Mod API（`$.theme.set` + `Backdrop`）によるパステルピンク＆ローズオーラ背景＋フロストガラスプラグイン（`Melty Pink` / `Melty Pink Milk`）
 - **ChatGPT Desktop App** (`chatgpt-desktop/`)
   - 公式カスタムテーマインポート（`codex-theme-v1:`）対応テーマ（`Melty Pink` / `Melty Pink Milk`、`codeThemeId: "rose-pine"`）
-- **Chatwork（ブラウザ版）** (`chatwork/`)
-  - Zero-build の Manifest V3 Chrome 拡張機能（`Melty Pink` / `Melty Pink Milk` / `Off` 即時切替・公式ライトモード前提＆ダーク自動ガード）
 - **Ghostty / Superlogical Rex** (`ghostty/`)
   - `melty-pink`：ターミナル背景 `#F8E6F0` の忠実版（Ghostty テーマ形式）
   - `melty-pink-milk`：ターミナル背景 `#FDF5F9` のミルキーホワイト寄り版
 - **Orca Agent (`stablyai/orca`)** (`orca-plugin.json`, `themes/`, `terminal-themes/`)
   - データ専用テーマプラグイン（Manifest v2 / `execution: "data"`）として Git URL から直接インストール可能
   - `Melty Pink` / `Melty Pink Milk` のアプリ UI（Appearance + Monaco エディタ）およびターミナル（16色 ANSI）の両方に対応
+- **Raycast** (`raycast/`)
+  - 公式カスタムテーマ（Theme Studio JSON / `raycast://theme` ディープリンク）に対応（`Melty Pink` / `Melty Pink Milk`）
+  - 上下ソフトグラデーション背景（`#F8E6F0` → `#F0CDDF` / `#FDF5F9` → `#F8E6F0`）と 10% 合成でも視認しやすいローズ系選択ハイライトを採用（※カスタムテーマ適用には Raycast Pro が必要）
+- **Chatwork（ブラウザ版）** (`chatwork/`)
+  - Zero-build の Manifest V3 Chrome 拡張機能（`Melty Pink` / `Melty Pink Milk` / `Off` 即時切替・公式ライトモード前提＆ダーク自動ガード）
 
 ## カラーパレット
 
@@ -132,6 +136,19 @@ orca plugin install https://github.com/yusuke0627/MusubiColors
 - **アプリ UI / エディタ**：**Settings → Appearance → Light theme**（必要に応じて **Light editor theme**）
 - **ターミナル**：**Settings → Terminal → Light theme**
 
+### Raycast
+
+詳細は [raycast/README.md](raycast/README.md) を参照してください（※カスタムテーマ適用には Raycast Pro が必要です）。
+以下のコマンドで `raycast://theme` インポート URL を開くと、Raycast へ直接テーマを取り込めます。
+
+```bash
+# Melty Pink（忠実版）
+open "$(cat raycast/themes/melty-pink.raycast-url)"
+
+# Melty Pink Milk（白寄りバリアント）
+open "$(cat raycast/themes/melty-pink-milk.raycast-url)"
+```
+
 ### Chatwork（ブラウザ版 Chrome 拡張）
 
 詳細は [chatwork/README.md](chatwork/README.md) を参照してください。
@@ -180,6 +197,14 @@ MusubiColors/
 │   │   ├── melty-pink               # Ghostty / Rex テーマ (忠実版)
 │   │   └── melty-pink-milk          # Ghostty / Rex テーマ (ミルキーホワイト寄り版)
 │   ├── test_themes.py               # 構文・パレット整合性テスト
+│   └── README.md
+├── raycast/
+│   ├── themes/
+│   │   ├── melty-pink.json          # Raycast テーマ JSON (忠実版)
+│   │   ├── melty-pink.raycast-url   # Raycast インポート用 URL (忠実版)
+│   │   ├── melty-pink-milk.json     # Raycast テーマ JSON (白寄り版)
+│   │   └── melty-pink-milk.raycast-url # Raycast インポート用 URL (白寄り版)
+│   ├── test_themes.py               # スキーマ・パレット整合性・URL 検証テスト
 │   └── README.md
 ├── chatwork/
 │   ├── manifest.json                # Chrome 拡張機能 (Manifest V3)

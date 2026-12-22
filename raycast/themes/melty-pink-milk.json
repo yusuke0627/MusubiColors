@@ -1,0 +1,21 @@
+{
+  "author": "MusubiColors",
+  "authorUsername": "yusuke0627",
+  "version": "1",
+  "name": "Melty Pink Milk",
+  "appearance": "light",
+  "colors": {
+    "background": "#FDF5F9",
+    "backgroundSecondary": "#F8E6F0",
+    "text": "#3C1428",
+    "selection": "#8C465F",
+    "loader": "#9E2A5C",
+    "red": "#C2314B",
+    "orange": "#B8562F",
+    "yellow": "#8E5F0E",
+    "green": "#29734E",
+    "blue": "#3462A8",
+    "purple": "#7C3F8C",
+    "magenta": "#9E2A5C"
+  }
+}
