@@ -1,0 +1,44 @@
+/* MusubiColors — Melty Pink (忠実版) トークン定義
+ * ベースパレット: palette/melty-pink.json
+ * Chatwork 公式ライトモード（html.light）でのみ適用されます。
+ */
+html.light[data-musubi-theme="melty-pink"] {
+  /* Surfaces */
+  --mp-pure: #ffffff;
+  --mp-elevated: #fbf0f6;
+  --mp-canvas: #f8e6f0;
+  --mp-active-line: #f3dce9;
+  --mp-element: #f2d7e4;
+  --mp-inactive: #f0d7e1;
+  --mp-toolbar: #f0cddf;
+  --mp-mid-rose: #ebc3d7;
+  --mp-frame: #f0b4c8;
+  --mp-border-subtle: #e6c2d3;
+  --mp-border: #dca0b4;
+
+  /* Text */
+  --mp-text-primary: #3c1428;
+  --mp-text-strong: #282828;
+  --mp-text-secondary: #6e4658;
+  --mp-text-muted: #8d6477;
+  --mp-text-disabled: #b68ea0;
+
+  /* Accent */
+  --mp-accent: #8c465f;
+  --mp-accent-rose: #9e2a5c;
+  --mp-accent-hover: #74354c;
+
+  /* Semantic */
+  --mp-red: #c2314b;
+  --mp-peach: #b8562f;
+  --mp-yellow: #8e5f0e;
+  --mp-green: #29734e;
+  --mp-teal: #1b6e70;
+  --mp-blue: #3462a8;
+  --mp-mauve: #7c3f8c;
+
+  /* Subtle tints */
+  --mp-hover-overlay: rgba(240, 180, 200, 0.45);
+  --mp-mention-bg: rgba(27, 110, 112, 0.08);
+  --mp-quote-bg: rgba(255, 255, 255, 0.58);
+}

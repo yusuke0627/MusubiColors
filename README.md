@@ -14,6 +14,8 @@
   - 公式 Mod API（`$.theme.set` + `Backdrop`）によるパステルピンク＆ローズオーラ背景＋フロストガラスプラグイン（`Melty Pink` / `Melty Pink Milk`）
 - **ChatGPT Desktop App** (`chatgpt-desktop/`)
   - 公式カスタムテーマインポート（`codex-theme-v1:`）対応テーマ（`Melty Pink` / `Melty Pink Milk`、`codeThemeId: "rose-pine"`）
+- **Chatwork（ブラウザ版）** (`chatwork/`)
+  - Zero-build の Manifest V3 Chrome 拡張機能（`Melty Pink` / `Melty Pink Milk` / `Off` 即時切替・公式ライトモード前提＆ダーク自動ガード）
 - **Ghostty / Superlogical Rex** (`ghostty/`)
   - `melty-pink`：ターミナル背景 `#F8E6F0` の忠実版（Ghostty テーマ形式）
   - `melty-pink-milk`：ターミナル背景 `#FDF5F9` のミルキーホワイト寄り版
@@ -130,6 +132,11 @@ orca plugin install https://github.com/yusuke0627/MusubiColors
 - **アプリ UI / エディタ**：**Settings → Appearance → Light theme**（必要に応じて **Light editor theme**）
 - **ターミナル**：**Settings → Terminal → Light theme**
 
+### Chatwork（ブラウザ版 Chrome 拡張）
+
+詳細は [chatwork/README.md](chatwork/README.md) を参照してください。
+Chrome で `chrome://extensions/` を開いてデベロッパーモードを ON にし、**「パッケージ化されていない拡張機能を読み込む」** から `chatwork/` フォルダを選択するだけで導入できます（`www.chatwork.com` / `kcw.kddi.ne.jp` 対応・公式ライトモード前提）。
+
 ## ディレクトリ構成
 
 ```text
@@ -173,6 +180,14 @@ MusubiColors/
 │   │   ├── melty-pink               # Ghostty / Rex テーマ (忠実版)
 │   │   └── melty-pink-milk          # Ghostty / Rex テーマ (ミルキーホワイト寄り版)
 │   ├── test_themes.py               # 構文・パレット整合性テスト
+│   └── README.md
+├── chatwork/
+│   ├── manifest.json                # Chrome 拡張機能 (Manifest V3)
+│   ├── content.js                   # テーマ適用・同期・Dark 自動検知
+│   ├── popup.html / popup.css / popup.js # テーマ切替ポップアップ
+│   ├── themes/                      # Melty Pink / Milk CSS トークン＆共通スタイル
+│   ├── icons/                       # パステルピンク PNG アイコン (16/48/128px)
+│   ├── test_extension.py            # マニフェスト・スコープ・パレット整合性テスト
 │   └── README.md
 └── README.md
 ```

@@ -1,0 +1,367 @@
+/* MusubiColors — Melty Pink 共通スタイルシート (Chatwork)
+ *
+ * 設計方針:
+ * 1. html.light[data-musubi-theme] にスコープし、公式ダークモード時や OFF 時は影響ゼロにする
+ * 2. Layer 1: Chatwork 公式ライト系セマンティック CSS 変数（--background-*-light 等 / --ais-*）を上書き
+ * 3. Layer 2: ハッシュ付きクラス（sc-xxxx）に依存せず、安定 ID・role・セマンティッククラスで主要 UI を調整
+ */
+
+/* ==========================================================================
+   Layer 1: Chatwork 公式 CSS 変数オーバーライド
+   ========================================================================== */
+html.light[data-musubi-theme] {
+  color-scheme: light;
+
+  /* Surface backgrounds */
+  --background-surface-base-default-light: var(--mp-canvas);
+  --background-surface-base-hovered-light: var(--mp-elevated);
+  --background-surface-lower-default-light: var(--mp-element);
+  --background-surface-lower-hovered-light: var(--mp-mid-rose);
+  --background-surface-upper-default-light: var(--mp-pure);
+  --background-surface-upper-hovered-light: var(--mp-elevated);
+
+  /* Action backgrounds */
+  --background-action-primary-default-light: var(--mp-accent);
+  --background-action-primary-hovered-light: var(--mp-accent-hover);
+  --background-action-primary-pressed-light: var(--mp-accent-rose);
+  --background-action-primary-disabled-light: rgba(140, 70, 95, 0.28);
+
+  --background-action-secondary-default-light: var(--mp-elevated);
+  --background-action-secondary-hovered-light: var(--mp-mid-rose);
+  --background-action-secondary-pressed-light: var(--mp-frame);
+  --background-action-secondary-disabled-light: var(--mp-inactive);
+
+  --background-action-input-default-light: var(--mp-pure);
+  --background-action-input-disabled-light: var(--mp-inactive);
+
+  --background-action-danger-default-light: var(--mp-red);
+  --background-action-danger-hovered-light: #a6263d;
+  --background-action-danger-pressed-light: #8d1e33;
+  --background-action-danger-disabled-light: rgba(194, 49, 75, 0.35);
+
+  /* Feedback & decorative backgrounds */
+  --background-feedback-selected-default-light: var(--mp-frame);
+  --background-feedback-selected-hovered-light: var(--mp-accent);
+  --background-feedback-selected-pressed-light: var(--mp-accent-hover);
+  --background-feedback-selected-disabled-light: var(--mp-border);
+  --background-feedback-checked-default-light: var(--mp-accent);
+  --background-feedback-overlay-hovered-light: var(--mp-hover-overlay);
+  --background-placeholder-light: rgba(140, 70, 95, 0.08);
+  --background-decorative-scroll-thumb-light: var(--mp-border);
+
+  /* Accent & status backgrounds */
+  --background-accent-system-light: var(--mp-accent-rose);
+  --background-accent-mention-light: var(--mp-teal);
+  --background-accent-attention-light: var(--mp-peach);
+  --background-status-information-light: var(--mp-accent);
+  --background-status-positive-light: var(--mp-green);
+  --background-status-warning-light: #e6b84c;
+
+  /* Text colors */
+  --text-general-primary-default-light: var(--mp-text-primary);
+  --text-general-strong-default-light: var(--mp-text-strong);
+  --text-general-secondary-default-light: var(--mp-text-secondary);
+  --text-general-tertiary-light: var(--mp-text-muted);
+  --text-general-link-light: var(--mp-blue);
+  --text-action-secondary-default-light: var(--mp-text-primary);
+  --text-action-secondary-hovered-light: var(--mp-text-primary);
+  --text-action-secondary-disabled-light: var(--mp-text-disabled);
+  --text-action-tertiary-default-light: var(--mp-accent);
+  --text-action-tertiary-hovered-light: var(--mp-accent-hover);
+  --text-action-tertiary-pressed-light: var(--mp-accent-rose);
+  --text-action-danger-default-light: var(--mp-red);
+  --text-action-danger-disabled-light: rgba(194, 49, 75, 0.4);
+  --text-decorative-symbol-light: rgba(140, 70, 95, 0.55);
+
+  /* Icon colors */
+  --icon-general-primary-default-light: var(--mp-text-primary);
+  --icon-general-secondary-default-light: var(--mp-text-secondary);
+  --icon-general-tertiary-light: var(--mp-text-muted);
+  --icon-general-link-light: var(--mp-blue);
+  --icon-action-secondary-default-light: var(--mp-accent);
+  --icon-action-secondary-pressed-light: var(--mp-accent-hover);
+  --icon-action-secondary-disabled-light: var(--mp-text-disabled);
+  --icon-action-danger-default-light: var(--mp-red);
+  --icon-action-danger-hovered-light: #a6263d;
+
+  /* Border colors */
+  --border-general-primary-light: var(--mp-border-subtle);
+  --border-general-secondary-light: var(--mp-border-subtle);
+  --border-element-frame-light: var(--mp-border);
+  --border-element-image-default-light: var(--mp-border-subtle);
+  --border-element-image-hovered-light: var(--mp-accent);
+  --border-action-primary-hovered-light: var(--mp-accent-hover);
+  --border-action-secondary-default-light: var(--mp-border);
+  --border-action-secondary-hovered-light: var(--mp-accent);
+  --border-action-secondary-disabled-light: var(--mp-border-subtle);
+  --border-action-danger-disabled-light: rgba(194, 49, 75, 0.35);
+  --border-feedback-focus-light: rgba(140, 70, 95, 0.45);
+  --border-feedback-overlay-pressed-light: var(--mp-accent-hover);
+  --border-accent-system-light: var(--mp-accent-rose);
+
+  /* Chatwork AI パネル (--ais-*) トークン */
+  --ais-surface-upper: var(--mp-pure);
+  --ais-surface-lower: var(--mp-element);
+  --ais-surface-hover: var(--mp-elevated);
+  --ais-surface-input-alt: var(--mp-elevated);
+  --ais-surface-action-active: var(--mp-active-line);
+  --ais-surface-overlay-hover: rgba(140, 70, 95, 0.1);
+  --ais-border-subtle: var(--mp-border);
+  --ais-border-faint: var(--mp-border-subtle);
+  --ais-border-table: var(--mp-border);
+  --ais-border-selected: var(--mp-accent);
+  --ais-border-disclaimer: var(--mp-border);
+  --ais-border-ai-button-hover: var(--mp-accent);
+  --ais-accent-blue-deep: var(--mp-accent);
+  --ais-room-header-pin-color: var(--mp-accent);
+  --ais-text-secondary: var(--mp-text-secondary);
+  --ais-text-tertiary: var(--mp-text-muted);
+  --ais-text-link-hover: var(--mp-accent-hover);
+  --ais-text-ai-button: var(--mp-text-primary);
+  --ais-text-ai-button-label: var(--mp-accent);
+  --ais-icon-action-button: var(--mp-text-primary);
+  --ais-icon-ai-on-subtle: var(--mp-accent);
+  --ais-action-primary-bg-hover: var(--mp-accent-hover);
+  --ais-bg-ai-surface-subtle: var(--mp-mid-rose);
+  --ais-bg-ai-button-hover: var(--mp-elevated);
+  --ais-bg-action-ai-pressed: var(--mp-accent-rose);
+  --ais-purple-55: var(--mp-mauve);
+  --ais-hint-text: var(--mp-text-primary);
+  --ais-hint-overlay-bg: rgba(240, 205, 223, 0.78);
+  --ais-welcome-header-text: var(--mp-text-primary);
+  --ais-welcome-step-title: var(--mp-text-secondary);
+  --ais-welcome-step-num-bg: var(--mp-toolbar);
+  --ais-welcome-divider: var(--mp-border);
+  --ais-welcome-badge-border: var(--mp-border);
+  --ais-welcome-button-accept-bg-hover: var(--mp-accent-hover);
+  --ais-welcome-button-decline-bg: var(--mp-elevated);
+  --ais-gradient-ai-panel-header: linear-gradient(135deg, var(--mp-toolbar) 0%, var(--mp-frame) 100%);
+  --ais-gradient-room-icon: linear-gradient(135deg, var(--mp-accent) 0%, var(--mp-accent-rose) 100%);
+  --ais-success: var(--mp-green);
+  --ais-status-error-text: var(--mp-red);
+  --ais-status-error-icon: var(--mp-red);
+  --ais-status-error-border: #e89aa8;
+  --ais-danger-strong-hover: var(--mp-red);
+}
+
+/* ==========================================================================
+   Layer 2: 安定 ID・role・セマンティッククラス向けスタイル
+   ========================================================================== */
+
+/* ベース背景・文字色 */
+html.light[data-musubi-theme],
+html.light[data-musubi-theme] body.light {
+  background-color: var(--mp-toolbar) !important;
+  color: var(--mp-text-primary) !important;
+}
+
+html.light[data-musubi-theme] ::selection {
+  background-color: var(--mp-frame);
+  color: var(--mp-text-primary);
+}
+
+/* グローバルヘッダー (#_globalHeader)
+ * デフォルトの濃紺バーをパステルピンクフレームへ統一
+ */
+html.light[data-musubi-theme] #_globalHeader,
+html.light[data-musubi-theme] #_globalHeader > div,
+html.light[data-musubi-theme] #_globalHeader > header {
+  background-color: var(--mp-frame) !important;
+  border-bottom: 1px solid var(--mp-border) !important;
+  color: var(--mp-text-primary) !important;
+}
+
+html.light[data-musubi-theme] #_globalHeader button,
+html.light[data-musubi-theme] #_globalHeader a,
+html.light[data-musubi-theme] #_globalHeader [role="button"] {
+  color: var(--mp-accent) !important;
+}
+
+html.light[data-musubi-theme] #_globalHeader button:hover,
+html.light[data-musubi-theme] #_globalHeader a:hover,
+html.light[data-musubi-theme] #_globalHeader [role="button"]:hover {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  color: var(--mp-accent-hover) !important;
+}
+
+/* 濃紺前提の白ロゴパスをパステルピンク背景上で読める色へ補正 */
+html.light[data-musubi-theme] #_logo svg [fill="#fff"],
+html.light[data-musubi-theme] #_logo svg [fill="#FFF"],
+html.light[data-musubi-theme] #_logo svg [fill="#ffffff"],
+html.light[data-musubi-theme] #_logo svg [fill="#FFFFFF"],
+html.light[data-musubi-theme] #_logo svg [fill="white"] {
+  fill: var(--mp-text-primary) !important;
+}
+
+html.light[data-musubi-theme] #_headerSearch input {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  color: var(--mp-text-primary) !important;
+  border: 1px solid var(--mp-border) !important;
+}
+
+html.light[data-musubi-theme] #_headerSearch input::placeholder {
+  color: var(--mp-text-muted) !important;
+}
+
+html.light[data-musubi-theme] #_headerSearch input:focus {
+  background-color: var(--mp-pure) !important;
+  border-color: var(--mp-accent) !important;
+}
+
+/* 左サイドバー・ルーム一覧 (#_sideContent / #RoomList) */
+html.light[data-musubi-theme] #_sideContent {
+  background-color: var(--mp-element) !important;
+  border-right: 1px solid var(--mp-border-subtle) !important;
+  color: var(--mp-text-primary) !important;
+}
+
+html.light[data-musubi-theme] #sidebarSwitch,
+html.light[data-musubi-theme] #_roomListContainer {
+  background-color: var(--mp-toolbar) !important;
+  border-bottom: 1px solid var(--mp-border-subtle) !important;
+}
+
+html.light[data-musubi-theme] #RoomList li[role="tab"] {
+  background-color: transparent !important;
+  color: var(--mp-text-primary) !important;
+  transition: background-color 120ms ease;
+}
+
+html.light[data-musubi-theme] #RoomList li[role="tab"]:hover {
+  background-color: var(--mp-mid-rose) !important;
+}
+
+html.light[data-musubi-theme] #RoomList li[role="tab"][aria-selected="true"] {
+  background-color: var(--mp-frame) !important;
+  border-color: var(--mp-accent) !important;
+  box-shadow: inset 3px 0 0 var(--mp-accent);
+}
+
+/* ルームヘッダー (#_roomHeader) */
+html.light[data-musubi-theme] #_roomHeader {
+  background-color: var(--mp-elevated) !important;
+  border-bottom: 1px solid var(--mp-border-subtle) !important;
+  color: var(--mp-text-primary) !important;
+}
+
+html.light[data-musubi-theme] #_memberDetailButton {
+  background-color: var(--mp-accent) !important;
+  color: var(--mp-pure) !important;
+}
+
+html.light[data-musubi-theme] #_memberDetailButton:hover {
+  background-color: var(--mp-accent-hover) !important;
+}
+
+/* タイムライン (#_chatContent / #_timeLine / ._message) */
+html.light[data-musubi-theme] #_chatContent,
+html.light[data-musubi-theme] #_timeLine {
+  background-color: var(--mp-canvas) !important;
+  color: var(--mp-text-primary) !important;
+}
+
+html.light[data-musubi-theme] ._message {
+  color: var(--mp-text-primary) !important;
+}
+
+html.light[data-musubi-theme] ._message.messageHasBorder,
+html.light[data-musubi-theme] ._message.bordered {
+  border-color: var(--mp-border-subtle) !important;
+}
+
+/* 自分宛メンション行は視認性を損なわないようティール系アクセントで調和 */
+html.light[data-musubi-theme] ._message.mentioned {
+  background-color: var(--mp-mention-bg) !important;
+  border-color: var(--mp-teal) !important;
+}
+
+/* 引用ブロック (.chatQuote / .dev_quote) */
+html.light[data-musubi-theme] .chatQuote,
+html.light[data-musubi-theme] .dev_quote {
+  background-color: var(--mp-quote-bg) !important;
+  border-color: var(--mp-border) !important;
+  color: var(--mp-text-secondary) !important;
+}
+
+/* メッセージ送信エリア (#_chatSendArea / #_chatText) */
+html.light[data-musubi-theme] #_chatSendArea {
+  background-color: var(--mp-elevated) !important;
+  border-top: 1px solid var(--mp-border-subtle) !important;
+  color: var(--mp-text-primary) !important;
+}
+
+html.light[data-musubi-theme] #_chatText {
+  color: var(--mp-text-primary) !important;
+  caret-color: var(--mp-accent) !important;
+}
+
+html.light[data-musubi-theme] #_chatText::placeholder {
+  color: var(--mp-text-muted) !important;
+}
+
+html.light[data-musubi-theme] #_chatSendArea button {
+  color: var(--mp-accent) !important;
+}
+
+html.light[data-musubi-theme] #_chatSendArea button:hover {
+  background-color: var(--mp-hover-overlay) !important;
+  color: var(--mp-accent-hover) !important;
+}
+
+/* 右サイドバー：概要・AI パネル・タスク (#_subContent) */
+html.light[data-musubi-theme] #_subContent {
+  background-color: var(--mp-element) !important;
+  border-left: 1px solid var(--mp-border-subtle) !important;
+  color: var(--mp-text-primary) !important;
+}
+
+html.light[data-musubi-theme] #_aiPanelPane,
+html.light[data-musubi-theme] #_roomTaskHeader {
+  border-color: var(--mp-border-subtle) !important;
+}
+
+html.light[data-musubi-theme] #_taskAddArea {
+  background-color: var(--mp-pure) !important;
+  border: 1px solid var(--mp-border-subtle) !important;
+  color: var(--mp-text-secondary) !important;
+}
+
+html.light[data-musubi-theme] #_taskAddArea:hover {
+  background-color: var(--mp-elevated) !important;
+  border-color: var(--mp-border) !important;
+}
+
+/* ダイアログ・メニュー・ポップオーバー */
+html.light[data-musubi-theme] [role="dialog"],
+html.light[data-musubi-theme] [role="menu"],
+html.light[data-musubi-theme] [role="listbox"] {
+  background-color: var(--mp-elevated) !important;
+  border-color: var(--mp-border) !important;
+  color: var(--mp-text-primary) !important;
+}
+
+/* リンク色 */
+html.light[data-musubi-theme] #_timeLine a,
+html.light[data-musubi-theme] #_subRoomInfoArea a,
+html.light[data-musubi-theme] #_roomTask a {
+  color: var(--mp-blue) !important;
+}
+
+/* スクロールバー */
+html.light[data-musubi-theme] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html.light[data-musubi-theme] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.light[data-musubi-theme] ::-webkit-scrollbar-thumb {
+  background-color: var(--mp-border);
+  border-radius: 9999px;
+}
+
+html.light[data-musubi-theme] ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--mp-accent);
+}
