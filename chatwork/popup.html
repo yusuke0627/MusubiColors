@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MusubiColors — Melty Pink</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand">
+          <img class="brand-icon" src="icons/icon-48.png" alt="" width="24" height="24" />
+          <div>
+            <h1 class="title">Melty Pink</h1>
+            <p class="subtitle">MusubiColors for Chatwork</p>
+          </div>
+        </div>
+      </header>
+
+      <div id="darkGuardBanner" class="banner banner--warn" hidden>
+        Chatwork 本体がダークモードのため適用を控えています。Chatwork の表示設定を<strong>ライトモード</strong>に切り替えると反映されます。
+      </div>
+
+      <section class="options" role="radiogroup" aria-label="テーマ選択">
+        <label class="option" data-theme="melty-pink">
+          <input type="radio" name="theme" value="melty-pink" />
+          <span class="swatch swatch--pink" aria-hidden="true"></span>
+          <span class="option-text">
+            <span class="option-name">Melty Pink</span>
+            <span class="option-desc">パステルピンク忠実版（#F8E6F0）</span>
+          </span>
+        </label>
+
+        <label class="option" data-theme="melty-pink-milk">
+          <input type="radio" name="theme" value="melty-pink-milk" />
+          <span class="swatch swatch--milk" aria-hidden="true"></span>
+          <span class="option-text">
+            <span class="option-name">Melty Pink Milk</span>
+            <span class="option-desc">白寄りミルキー版（#FDF5F9）</span>
+          </span>
+        </label>
+
+        <label class="option" data-theme="off">
+          <input type="radio" name="theme" value="off" />
+          <span class="swatch swatch--off" aria-hidden="true"></span>
+          <span class="option-text">
+            <span class="option-name">Off</span>
+            <span class="option-desc">Chatwork デフォルト表示に戻す</span>
+          </span>
+        </label>
+      </section>
+
+      <footer class="footer">
+        <p id="statusText" class="status">Chatwork のタブへ即座に反映されます</p>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "MusubiColors — Melty Pink for Chatwork",
+  "version": "0.1.0",
+  "description": "Chatwork にパステルピンクのライトカラースキーマ（Melty Pink / Melty Pink Milk）を適用します。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "MusubiColors — Melty Pink",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chatwork.com/*",
+        "https://kcw.kddi.ne.jp/*"
+      ],
+      "css": [
+        "themes/tokens-melty-pink.css",
+        "themes/tokens-melty-pink-milk.css",
+        "themes/chatwork-melty-pink.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

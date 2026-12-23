@@ -1,7 +1,7 @@
 # MusubiColors — Melty Pink
 
 **Melty Pink** は開発ツール向けにポート・拡張したパステルピンクのライトカラースキーマです。
-Zed, Herdr App, Claude Desktop(Codeタブ), ChatGPT Desktop App, Ghostty / Superlogical Rex, Orca Agent, Raycastに対応しています。
+Zed, Herdr App, Claude Desktop(Codeタブ), ChatGPT Desktop App, Ghostty / Superlogical Rex, Orca Agent, Raycast, Chatwork（ブラウザ版）に対応しています。
 
 ## 対応アプリ
 
@@ -24,6 +24,8 @@ Zed, Herdr App, Claude Desktop(Codeタブ), ChatGPT Desktop App, Ghostty / Super
 - **Raycast** (`raycast/`)
   - 公式カスタムテーマ（Theme Studio JSON / `raycast://theme` ディープリンク）に対応（`Melty Pink` / `Melty Pink Milk`）
   - 上下ソフトグラデーション背景（`#F8E6F0` → `#F0CDDF` / `#FDF5F9` → `#F8E6F0`）と 10% 合成でも視認しやすいローズ系選択ハイライトを採用（※カスタムテーマ適用には Raycast Pro が必要）
+- **Chatwork（ブラウザ版）** (`chatwork/`)
+  - Zero-build の Manifest V3 Chrome 拡張機能（`Melty Pink` / `Melty Pink Milk` / `Off` 即時切替・公式ライトモード前提＆ダーク自動ガード）
 
 ## カラーパレット
 
@@ -147,6 +149,11 @@ open "$(cat raycast/themes/melty-pink.raycast-url)"
 open "$(cat raycast/themes/melty-pink-milk.raycast-url)"
 ```
 
+### Chatwork（ブラウザ版 Chrome 拡張）
+
+詳細は [chatwork/README.md](chatwork/README.md) を参照してください。
+Chrome で `chrome://extensions/` を開いてデベロッパーモードを ON にし、**「パッケージ化されていない拡張機能を読み込む」** から `chatwork/` フォルダを選択するだけで導入できます（`www.chatwork.com` / `kcw.kddi.ne.jp` 対応・公式ライトモード前提）。
+
 ## ディレクトリ構成
 
 ```text
@@ -198,6 +205,14 @@ MusubiColors/
 │   │   ├── melty-pink-milk.json     # Raycast テーマ JSON (白寄り版)
 │   │   └── melty-pink-milk.raycast-url # Raycast インポート用 URL (白寄り版)
 │   ├── test_themes.py               # スキーマ・パレット整合性・URL 検証テスト
+│   └── README.md
+├── chatwork/
+│   ├── manifest.json                # Chrome 拡張機能 (Manifest V3)
+│   ├── content.js                   # テーマ適用・同期・Dark 自動検知
+│   ├── popup.html / popup.css / popup.js # テーマ切替ポップアップ
+│   ├── themes/                      # Melty Pink / Milk CSS トークン＆共通スタイル
+│   ├── icons/                       # パステルピンク PNG アイコン (16/48/128px)
+│   ├── test_extension.py            # マニフェスト・スコープ・パレット整合性テスト
 │   └── README.md
 └── README.md
 ```
